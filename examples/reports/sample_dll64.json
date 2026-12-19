@@ -1,0 +1,432 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "peparser",
+    "version": "1.0.0"
+  },
+  "file": {
+    "name": "sample_dll64.dll",
+    "size": 4152,
+    "md5": "9daf234ae092379cfa2bdf3d9b8cbf95",
+    "sha1": "8a24614f113f740652b86f1c252efe6d25a7a84d",
+    "sha256": "b4b06b7f62a9146aab95e9fedd0472102262af2353059d4ef8c9e624a0a8ce5f",
+    "type": "PE32+ DLL (Windows GUI), x86-64 (AMD64)",
+    "format": "PE32+",
+    "architecture": "x86-64 (AMD64)"
+  },
+  "pe": {
+    "is_pe": true,
+    "has_dos_header": true,
+    "has_pe_signature": true,
+    "dos_header": {
+      "e_magic": 23117,
+      "e_cblp": 144,
+      "e_cp": 3,
+      "e_crlc": 0,
+      "e_cparhdr": 4,
+      "e_minalloc": 0,
+      "e_maxalloc": 65535,
+      "e_ss": 0,
+      "e_sp": 184,
+      "e_csum": 0,
+      "e_ip": 0,
+      "e_cs": 0,
+      "e_lfarlc": 64,
+      "e_ovno": 0,
+      "e_oemid": 0,
+      "e_oeminfo": 0,
+      "e_lfanew": 128
+    },
+    "coff_header": {
+      "machine": 34404,
+      "machine_name": "x86-64 (AMD64)",
+      "number_of_sections": 6,
+      "time_date_stamp": 1705095875,
+      "time_date_stamp_utc": "2024-01-12 21:44:35 UTC",
+      "pointer_to_symbol_table": 0,
+      "number_of_symbols": 0,
+      "size_of_optional_header": 240,
+      "characteristics": 8226,
+      "characteristics_flags": [
+        "EXECUTABLE_IMAGE",
+        "LARGE_ADDRESS_AWARE",
+        "DLL"
+      ]
+    },
+    "optional_header": {
+      "magic": 523,
+      "format": "PE32+",
+      "linker_version": "14.38",
+      "size_of_code": 512,
+      "size_of_initialized_data": 2560,
+      "size_of_uninitialized_data": 0,
+      "address_of_entry_point": 4096,
+      "base_of_code": 4096,
+      "base_of_data": null,
+      "image_base": 6442450944,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "os_version": "6.0",
+      "image_version": "0.0",
+      "subsystem_version": "6.0",
+      "win32_version_value": 0,
+      "size_of_image": 28672,
+      "size_of_headers": 1024,
+      "checksum": 53903,
+      "subsystem": 2,
+      "subsystem_name": "Windows GUI",
+      "dll_characteristics": 352,
+      "dll_characteristics_flags": [
+        "HIGH_ENTROPY_VA",
+        "DYNAMIC_BASE",
+        "NX_COMPAT"
+      ],
+      "size_of_stack_reserve": 1048576,
+      "size_of_stack_commit": 4096,
+      "size_of_heap_reserve": 1048576,
+      "size_of_heap_commit": 4096,
+      "loader_flags": 0,
+      "number_of_rva_and_sizes": 16,
+      "data_directories": [
+        {
+          "index": 0,
+          "name": "Export",
+          "virtual_address": 20480,
+          "size": 148
+        },
+        {
+          "index": 1,
+          "name": "Import",
+          "virtual_address": 16384,
+          "size": 60
+        },
+        {
+          "index": 2,
+          "name": "Resource",
+          "virtual_address": 24576,
+          "size": 154
+        },
+        {
+          "index": 3,
+          "name": "Exception",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 4,
+          "name": "Security",
+          "virtual_address": 4096,
+          "size": 56
+        },
+        {
+          "index": 5,
+          "name": "Base Relocation",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 6,
+          "name": "Debug",
+          "virtual_address": 12288,
+          "size": 28
+        },
+        {
+          "index": 7,
+          "name": "Architecture",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 8,
+          "name": "Global Pointer",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 9,
+          "name": "TLS",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 10,
+          "name": "Load Config",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 11,
+          "name": "Bound Import",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 12,
+          "name": "IAT",
+          "virtual_address": 16476,
+          "size": 64
+        },
+        {
+          "index": 13,
+          "name": "Delay Import",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 14,
+          "name": "CLR Runtime",
+          "virtual_address": 0,
+          "size": 0
+        },
+        {
+          "index": 15,
+          "name": "Reserved",
+          "virtual_address": 0,
+          "size": 0
+        }
+      ]
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "raw_name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 11,
+        "pointer_to_raw_data": 1024,
+        "size_of_raw_data": 512,
+        "characteristics": 1610612768,
+        "characteristics_flags": [
+          "CNT_CODE",
+          "MEM_EXECUTE",
+          "MEM_READ"
+        ],
+        "permissions": "R-X",
+        "entropy": 0.2123,
+        "entropy_sample_size": 512,
+        "high_entropy": false
+      },
+      {
+        "name": ".data",
+        "raw_name": ".data",
+        "virtual_address": 8192,
+        "virtual_size": 37,
+        "pointer_to_raw_data": 1536,
+        "size_of_raw_data": 512,
+        "characteristics": 3221225536,
+        "characteristics_flags": [
+          "CNT_INITIALIZED_DATA",
+          "MEM_READ",
+          "MEM_WRITE"
+        ],
+        "permissions": "RW-",
+        "entropy": 0.6456,
+        "entropy_sample_size": 512,
+        "high_entropy": false
+      },
+      {
+        "name": ".rdata",
+        "raw_name": ".rdata",
+        "virtual_address": 12288,
+        "virtual_size": 79,
+        "pointer_to_raw_data": 2048,
+        "size_of_raw_data": 512,
+        "characteristics": 1073741888,
+        "characteristics_flags": [
+          "CNT_INITIALIZED_DATA",
+          "MEM_READ"
+        ],
+        "permissions": "R--",
+        "entropy": 1.0834,
+        "entropy_sample_size": 512,
+        "high_entropy": false
+      },
+      {
+        "name": ".idata",
+        "raw_name": ".idata",
+        "virtual_address": 16384,
+        "virtual_size": 237,
+        "pointer_to_raw_data": 2560,
+        "size_of_raw_data": 512,
+        "characteristics": 3221225536,
+        "characteristics_flags": [
+          "CNT_INITIALIZED_DATA",
+          "MEM_READ",
+          "MEM_WRITE"
+        ],
+        "permissions": "RW-",
+        "entropy": 1.5722,
+        "entropy_sample_size": 512,
+        "high_entropy": false
+      },
+      {
+        "name": ".edata",
+        "raw_name": ".edata",
+        "virtual_address": 20480,
+        "virtual_size": 148,
+        "pointer_to_raw_data": 3072,
+        "size_of_raw_data": 512,
+        "characteristics": 1073741888,
+        "characteristics_flags": [
+          "CNT_INITIALIZED_DATA",
+          "MEM_READ"
+        ],
+        "permissions": "R--",
+        "entropy": 1.7151,
+        "entropy_sample_size": 512,
+        "high_entropy": false
+      },
+      {
+        "name": ".rsrc",
+        "raw_name": ".rsrc",
+        "virtual_address": 24576,
+        "virtual_size": 154,
+        "pointer_to_raw_data": 3584,
+        "size_of_raw_data": 512,
+        "characteristics": 1073741888,
+        "characteristics_flags": [
+          "CNT_INITIALIZED_DATA",
+          "MEM_READ"
+        ],
+        "permissions": "R--",
+        "entropy": 0.8962,
+        "entropy_sample_size": 512,
+        "high_entropy": false
+      }
+    ],
+    "imports": [
+      {
+        "dll": "KERNEL32.dll",
+        "functions": [
+          {
+            "name": "ExitProcess",
+            "ordinal": null,
+            "hint": 0
+          },
+          {
+            "name": "GetStdHandle",
+            "ordinal": null,
+            "hint": 0
+          },
+          {
+            "name": "WriteFile",
+            "ordinal": null,
+            "hint": 0
+          }
+        ]
+      },
+      {
+        "dll": "USER32.dll",
+        "functions": [
+          {
+            "name": "MessageBoxW",
+            "ordinal": null,
+            "hint": 0
+          }
+        ]
+      }
+    ],
+    "exports": {
+      "dll_name": "sample_dll64.dll",
+      "time_date_stamp": 1705095875,
+      "ordinal_base": 1,
+      "number_of_functions": 4,
+      "number_of_names": 3,
+      "functions": [
+        {
+          "ordinal": 1,
+          "rva": 4096,
+          "name": "SampleInit",
+          "forwarder": null
+        },
+        {
+          "ordinal": 2,
+          "rva": 4100,
+          "name": "SampleRun",
+          "forwarder": null
+        },
+        {
+          "ordinal": 3,
+          "rva": 4104,
+          "name": null,
+          "forwarder": null
+        },
+        {
+          "ordinal": 4,
+          "rva": 20606,
+          "name": "SampleForward",
+          "forwarder": "KERNEL32.GetTickCount"
+        }
+      ]
+    },
+    "resources": [
+      {
+        "type": "RT_RCDATA",
+        "name": "CONFIG",
+        "language": "1033",
+        "data_rva": 24680,
+        "size": 50,
+        "codepage": 0
+      }
+    ],
+    "debug": [
+      {
+        "type": 2,
+        "type_name": "CODEVIEW",
+        "time_date_stamp": 1705095875,
+        "size_of_data": 51,
+        "address_of_raw_data": 12316,
+        "pointer_to_raw_data": 2076,
+        "codeview": {
+          "signature": "RSDS",
+          "guid": "13121110-1514-1716-1819-1A1B1C1D1E1F",
+          "age": 1,
+          "pdb_path": "C:\\build\\sample\\sample.pdb"
+        }
+      }
+    ],
+    "signature": {
+      "file_offset": 4096,
+      "size": 56,
+      "verified": false,
+      "certificates": [
+        {
+          "file_offset": 4096,
+          "length": 56,
+          "revision": 512,
+          "type": 2,
+          "type_name": "PKCS_SIGNED_DATA"
+        }
+      ]
+    },
+    "overlay": null,
+    "checksum": {
+      "stored": 53903,
+      "computed": 53903
+    }
+  },
+  "summary": {
+    "high_entropy_threshold": 7.20,
+    "sections": 6,
+    "imported_modules": 2,
+    "imported_functions": 4,
+    "exported_functions": 4,
+    "resources": 1,
+    "findings_total": 1,
+    "findings_by_severity": {
+      "info": 1,
+      "low": 0,
+      "medium": 0,
+      "high": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "CERTIFICATE_TABLE_PRESENT",
+      "severity": "info",
+      "category": "indicator",
+      "title": "Authenticode certificate table present",
+      "description": "The file carries 1 WIN_CERTIFICATE entry. This tool reports signature metadata only and does NOT verify the signature or the certificate chain; use signtool or osslsigncode for verification."
+    }
+  ],
+  "disclaimer": "Indicators are heuristic observations about file structure. They are not a malware verdict: legitimate software (packers, installers, DRM, obfuscated commercial code) can trigger them, and malicious files can trigger none."
+}

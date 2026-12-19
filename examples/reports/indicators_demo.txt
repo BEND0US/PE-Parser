@@ -1,0 +1,161 @@
+PE Parser 1.0.0 - static analysis report
+========================================
+
+FILE INFORMATION
+================
+  Name                        indicators_demo.exe
+  Size                        7,680 bytes
+  Type                        PE32 executable (Windows Console), x86 (i386)
+  Format                      PE32
+  Architecture                x86 (i386)
+  MD5                         732c5be92d049bbd13a7e301450e4496
+  SHA-1                       7615b19c5ede624d8befc1d4a6aade905a507f23
+  SHA-256                     bee438aa4ba5d5d19828df2af9b287511b076ab34a6c38a7922b5cb2f3f33841
+
+DOS HEADER
+==========
+  e_magic                     0x5A4D (MZ)
+  e_lfanew                    0x80
+
+COFF HEADER
+===========
+  Machine                     0x014C  x86 (i386)
+  NumberOfSections            3
+  TimeDateStamp               0x00000000 (not set)
+  PointerToSymbolTable        0x0
+  NumberOfSymbols             0
+  SizeOfOptionalHeader        224
+  Characteristics             0x0102  EXECUTABLE_IMAGE | 32BIT_MACHINE
+
+OPTIONAL HEADER
+===============
+  Magic                       0x010B  PE32
+  LinkerVersion               14.38
+  SizeOfCode                  0x0
+  SizeOfInitializedData       0x1A00
+  SizeOfUninitializedData     0x0
+  AddressOfEntryPoint         0x00011000
+  BaseOfCode                  0x00001000
+  BaseOfData                  0x00000000
+  ImageBase                   0x00400000
+  SectionAlignment            0x1000
+  FileAlignment               0x200
+  OperatingSystemVersion      6.0
+  ImageVersion                0.0
+  SubsystemVersion            6.0
+  Win32VersionValue           0x0
+  SizeOfImage                 0x14000
+  SizeOfHeaders               0x200
+  CheckSum                    0x00000000  (computed 0x000023D9)
+  Subsystem                   3  Windows Console
+  DllCharacteristics          0x0000  -
+  SizeOfStackReserve          0x100000
+  SizeOfStackCommit           0x1000
+  SizeOfHeapReserve           0x100000
+  SizeOfHeapCommit            0x1000
+  LoaderFlags                 0x0
+  NumberOfRvaAndSizes         16
+
+DATA DIRECTORIES
+================
+  #   Name    RVA         Size
+  --  ------  ----------  ----
+  1   Import  0x00013000  0x28
+  12  IAT     0x00013038  0x10
+
+SECTIONS (3)
+============
+  #  Name    VirtAddr    VirtSize  RawPtr      RawSize  Entropy  Perm  Characteristics
+  -  ------  ----------  --------  ----------  -------  -------  ----  ---------------
+  1  UPX0    0x00001000  0x10000   0x00000000  0x0      -        RWX   0xE0000080
+  2  UPX1    0x00011000  0x1800    0x00000200  0x1800   7.966 !  RWX   0xE0000040
+  3  .idata  0x00013000  0x88      0x00001A00  0x200    1.339    RW-   0xC0000040
+  ('!' marks entropy >= 7.20)
+
+IMPORTS (1 modules, 3 functions)
+================================
+  KERNEL32.dll  [3]
+      LoadLibraryA  (hint 0)
+      GetProcAddress  (hint 0)
+      VirtualProtect  (hint 0)
+
+EXPORTS
+=======
+  (none)
+
+RESOURCES (0)
+=============
+  (none)
+
+DEBUG DIRECTORY (0)
+===================
+  (none)
+
+DIGITAL SIGNATURE
+=================
+  No certificate table.
+
+OVERLAY
+=======
+  Offset                      0x1C00
+  Size                        512 bytes
+  Entropy                     0.000
+
+FINDINGS (12: 0 high, 4 medium, 3 low, 5 info)
+==============================================
+  [MEDIUM] SECTION_WX (indicator)
+      Section "UPX0" is writable and executable
+      Section "UPX0" has both MEM_WRITE and MEM_EXECUTE. Compilers keep code and writable data apart; W+X
+      memory is typical of self-modifying code, unpacking stubs and some JIT or legacy toolchains.
+  [MEDIUM] SECTION_EXEC_NO_RAW_DATA (indicator)
+      Executable section "UPX0" has no file data
+      Section "UPX0" is executable and occupies 0x10000 bytes of memory but has no raw data in the file.
+      Its contents must be produced at run time, the classic layout of packers such as UPX.
+  [MEDIUM] SECTION_HIGH_ENTROPY (indicator)
+      High-entropy section "UPX1"
+      Section "UPX1" has an entropy of 7.966 bits/byte (threshold 7.20). Values close to 8 indicate
+      compressed or encrypted data. The section is executable, so the high entropy suggests packed or
+      encrypted code that is decoded at run time. This is common in malware, but also in protected
+      commercial software.
+  [MEDIUM] SECTION_WX (indicator)
+      Section "UPX1" is writable and executable
+      Section "UPX1" has both MEM_WRITE and MEM_EXECUTE. Compilers keep code and writable data apart; W+X
+      memory is typical of self-modifying code, unpacking stubs and some JIT or legacy toolchains.
+  [LOW] SECTION_EXEC_WITHOUT_CODE_FLAG (indicator)
+      Executable section "UPX0" not marked as code
+      Section "UPX0" is executable but lacks IMAGE_SCN_CNT_CODE. Linkers set both together; a mismatch
+      suggests the section table was produced or modified by another tool.
+  [LOW] SECTION_EXEC_WITHOUT_CODE_FLAG (indicator)
+      Executable section "UPX1" not marked as code
+      Section "UPX1" is executable but lacks IMAGE_SCN_CNT_CODE. Linkers set both together; a mismatch
+      suggests the section table was produced or modified by another tool.
+  [LOW] MINIMAL_IMPORTS_DYNAMIC_RESOLUTION (indicator)
+      Few imports with dynamic API resolution
+      The image imports only 3 functions including LoadLibrary and GetProcAddress. This combination lets
+      code resolve the rest of its APIs at run time, hiding them from static analysis; it is typical of
+      packed executables.
+  [INFO] SECTION_NAME_PACKER (indicator)
+      Section name "UPX0" matches UPX
+      Section "UPX0" has the name used by UPX. Section names are trivial to change, so this is a hint
+      only; packers are also used legitimately to reduce file size or protect intellectual property.
+  [INFO] SECTION_NAME_PACKER (indicator)
+      Section name "UPX1" matches UPX
+      Section "UPX1" has the name used by UPX. Section names are trivial to change, so this is a hint
+      only; packers are also used legitimately to reduce file size or protect intellectual property.
+  [INFO] TIMESTAMP_ZERO (indicator)
+      Compile timestamp is zero
+      TimeDateStamp is 0. Some toolchains and build systems clear it for reproducible builds; it can also
+      be wiped to hide when a file was built.
+  [INFO] MITIGATIONS_DISABLED (indicator)
+      Exploit mitigations not enabled
+      The image does not opt in to: ASLR (DYNAMIC_BASE), DEP (NX_COMPAT). This is a hardening weakness
+      rather than a sign of malice and is common in old or hand-built binaries.
+  [INFO] OVERLAY_PRESENT (indicator)
+      Data appended after the image (overlay)
+      512 bytes start at offset 0x1C00 after the last section (entropy 0.000). The loader ignores overlay
+      data. Installers and self-extracting archives store payloads there legitimately; droppers do the
+      same.
+
+  Note: Indicators are heuristic observations about file structure. They are not a malware verdict:
+  legitimate software (packers, installers, DRM, obfuscated commercial code) can trigger them, and
+  malicious files can trigger none.

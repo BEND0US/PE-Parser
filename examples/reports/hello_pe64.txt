@@ -1,0 +1,115 @@
+PE Parser 1.0.0 - static analysis report
+========================================
+
+FILE INFORMATION
+================
+  Name                        hello_pe64.exe
+  Size                        3,584 bytes
+  Type                        PE32+ executable (Windows Console), x86-64 (AMD64)
+  Format                      PE32+
+  Architecture                x86-64 (AMD64)
+  MD5                         98b43a94a551e39f242e1e9c1d038079
+  SHA-1                       9338dc0013461b84b22a10f050cf6b623e4285ee
+  SHA-256                     8906e69165e36a9b7cc4f8e99279077ef57f55bb436843767f8b05502afb5f3a
+
+DOS HEADER
+==========
+  e_magic                     0x5A4D (MZ)
+  e_lfanew                    0x80
+
+COFF HEADER
+===========
+  Machine                     0x8664  x86-64 (AMD64)
+  NumberOfSections            5
+  TimeDateStamp               0x65A1B2C3 (2024-01-12 21:44:35 UTC)
+  PointerToSymbolTable        0x0
+  NumberOfSymbols             0
+  SizeOfOptionalHeader        240
+  Characteristics             0x0022  EXECUTABLE_IMAGE | LARGE_ADDRESS_AWARE
+
+OPTIONAL HEADER
+===============
+  Magic                       0x020B  PE32+
+  LinkerVersion               14.38
+  SizeOfCode                  0x200
+  SizeOfInitializedData       0x800
+  SizeOfUninitializedData     0x0
+  AddressOfEntryPoint         0x00001000
+  BaseOfCode                  0x00001000
+  ImageBase                   0x0000000140000000
+  SectionAlignment            0x1000
+  FileAlignment               0x200
+  OperatingSystemVersion      6.0
+  ImageVersion                0.0
+  SubsystemVersion            6.0
+  Win32VersionValue           0x0
+  SizeOfImage                 0x6000
+  SizeOfHeaders               0x400
+  CheckSum                    0x00006B01  (computed 0x00006B01)
+  Subsystem                   3  Windows Console
+  DllCharacteristics          0x0160  HIGH_ENTROPY_VA | DYNAMIC_BASE | NX_COMPAT
+  SizeOfStackReserve          0x100000
+  SizeOfStackCommit           0x1000
+  SizeOfHeapReserve           0x100000
+  SizeOfHeapCommit            0x1000
+  LoaderFlags                 0x0
+  NumberOfRvaAndSizes         16
+
+DATA DIRECTORIES
+================
+  #   Name      RVA         Size
+  --  --------  ----------  ----
+  1   Import    0x00004000  0x28
+  2   Resource  0x00005000  0x6D
+  6   Debug     0x00003000  0x1C
+  12  IAT       0x00004048  0x20
+
+SECTIONS (5)
+============
+  #  Name    VirtAddr    VirtSize  RawPtr      RawSize  Entropy  Perm  Characteristics
+  -  ------  ----------  --------  ----------  -------  -------  ----  ---------------
+  1  .text   0x00001000  0xB       0x00000400  0x200    0.212    R-X   0x60000020
+  2  .data   0x00002000  0x25      0x00000600  0x200    0.646    RW-   0xC0000040
+  3  .rdata  0x00003000  0x4F      0x00000800  0x200    1.083    R--   0x40000040
+  4  .idata  0x00004000  0x9F      0x00000A00  0x200    1.093    RW-   0xC0000040
+  5  .rsrc   0x00005000  0x6D      0x00000C00  0x200    0.695    R--   0x40000040
+  ('!' marks entropy >= 7.20)
+
+IMPORTS (1 modules, 3 functions)
+================================
+  KERNEL32.dll  [3]
+      ExitProcess  (hint 0)
+      GetStdHandle  (hint 0)
+      WriteFile  (hint 0)
+
+EXPORTS
+=======
+  (none)
+
+RESOURCES (1)
+=============
+  Type         Name  Language  RVA         Size  Codepage
+  -----------  ----  --------  ----------  ----  --------
+  RT_MANIFEST  1     1033      0x00005058  21    0
+
+DEBUG DIRECTORY (1)
+===================
+  CODEVIEW  size 51  timestamp 0x65A1B2C3 (2024-01-12 21:44:35 UTC)
+      RSDS  GUID 13121110-1514-1716-1819-1A1B1C1D1E1F  age 1
+      PDB: C:\build\sample\sample.pdb
+
+DIGITAL SIGNATURE
+=================
+  No certificate table.
+
+OVERLAY
+=======
+  No data after the last section.
+
+FINDINGS (0: 0 high, 0 medium, 0 low, 0 info)
+=============================================
+  No structural problems or indicators found.
+
+  Note: Indicators are heuristic observations about file structure. They are not a malware verdict:
+  legitimate software (packers, installers, DRM, obfuscated commercial code) can trigger them, and
+  malicious files can trigger none.
